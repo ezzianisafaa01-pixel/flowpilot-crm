@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FlowPilot CRM, site fictif pour apprendre Google Tag Manager et GA4.">
+  <title>Merci pour votre demande | FlowPilot CRM</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <script src="assets/gtm-loader.js"></script>
+  <script src="assets/script.js" defer></script>
+</head>
+<body data-page-type="thank_you_demo">
+  
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="FlowPilot CRM - Accueil">
+      <span class="brand-mark">F</span>
+      <span>FlowPilot CRM</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="index.html">Produit</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="demo.html" class="button button-primary" id="nav-demo-cta">Demander une démo</a>
+    </nav>
+  </div>
+</header>
+
+  <main>
+    
+<section class="thank-you">
+  <div class="container">
+    <div class="thank-you-card">
+      <div class="success-icon">✓</div>
+      <span class="eyebrow">Formulaire validé</span>
+      <h1>Merci pour votre demande.</h1>
+      <p>
+        Dans un vrai processus, un commercial vous contacterait. Dans ton laboratoire,
+        cette page sert à tester un déclencheur basé sur
+        <code>Page Path contient /merci-demo.html</code>.
+      </p>
+
+      <div class="hero-actions" style="justify-content:center">
+        <a class="button button-primary" href="index.html" id="thank-you-home-cta">
+          Retour à l’accueil
+        </a>
+        <a class="button button-secondary" href="tarifs.html" id="thank-you-pricing-cta">
+          Revoir les tarifs
+        </a>
+      </div>
+
+      <div class="tracking-note" style="text-align:left">
+        Tu peux comparer deux méthodes pour <code>generate_lead</code> :
+        l’événement <code>form_success</code> de la data layer ou l’arrivée sur cette page.
+        Ne déclenche pas les deux simultanément sans déduplication.
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© 2026 FlowPilot CRM — entreprise fictive de formation.</span>
+    <span>Laboratoire GTM, GA4, UTM, formulaires et data layer.</span>
+  </div>
+</footer>
+
+</body>
+</html>
