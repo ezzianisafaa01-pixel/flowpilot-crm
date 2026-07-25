@@ -2,118 +2,197 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FlowPilot CRM, site fictif pour apprendre Google Tag Manager et GA4.">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Demandez une démonstration personnalisée de FlowPilot CRM."
+  >
+
   <title>Demander une démo | FlowPilot CRM</title>
+
   <link rel="stylesheet" href="assets/style.css">
+
+  <!-- Initialisation de la dataLayer -->
   <script>
     window.dataLayer = window.dataLayer || [];
   </script>
-  <script src="assets/gtm-loader.js"></script>
-  <script src="assets/script.js" defer></script>
-</head>
-<body data-page-type="demo_form">
-  
-<header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="index.html" aria-label="FlowPilot CRM - Accueil">
-      <span class="brand-mark">F</span>
-      <span>FlowPilot CRM</span>
-    </a>
 
-    <nav class="nav-links" aria-label="Navigation principale">
-      <a href="index.html">Produit</a>
-      <a href="tarifs.html">Tarifs</a>
-      <a href="demo.html" class="button button-primary" id="nav-demo-cta">Demander une démo</a>
-    </nav>
-  </div>
-</header>
+  <!-- Chargement de Google Tag Manager -->
+  <script src="assets/gtm-loader.js"></script>
+</head>
+
+<body data-page-type="demo_form">
+
+  <header class="site-header">
+    <div class="container nav">
+
+      <a
+        class="brand"
+        href="index.html"
+        aria-label="FlowPilot CRM - Accueil"
+      >
+        <span class="brand-mark">F</span>
+        <span>FlowPilot CRM</span>
+      </a>
+
+      <nav
+        class="nav-links"
+        aria-label="Navigation principale"
+      >
+        <a href="index.html">Produit</a>
+        <a href="tarifs.html">Tarifs</a>
+
+        <a
+          href="demo.html"
+          class="button button-primary"
+          id="nav-demo-cta"
+        >
+          Demander une démo
+        </a>
+      </nav>
+
+    </div>
+  </header>
 
   <main>
-    
-<section class="hero">
-  <div class="container form-layout">
-    <div>
-      <span class="eyebrow">Demande de démonstration</span>
-      <h1>Voyez FlowPilot sur votre propre cycle de vente.</h1>
-      <p>
-        Ce formulaire est simulé : aucune donnée personnelle n’est envoyée à une
-        entreprise. Il sert uniquement à tes exercices GTM et GA4.
-      </p>
 
-      <div class="tracking-note">
-        Lors du premier focus, le site pousse <code>form_started</code>. Après une
-        validation réussie, il pousse <code>form_success</code>, sans prénom ni e-mail,
-        puis redirige vers <code>merci-demo.html</code>.
-      </div>
-    </div>
+    <section class="hero">
+      <div class="container form-layout">
 
-    <div class="form-card">
-      <form id="demo-form">
-        <div class="form-row">
-          <label for="first-name">Prénom</label>
-          <input id="first-name" name="first_name" type="text" autocomplete="given-name" required>
-        </div>
+        <div>
+          <span class="eyebrow">
+            Demande de démonstration
+          </span>
 
-        <div class="form-row">
-          <label for="email">E-mail professionnel</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <div class="helper">
-            Cette valeur n’est jamais envoyée dans la data layer.
+          <h1>
+            Voyez FlowPilot sur votre propre cycle de vente.
+          </h1>
+
+          <p>
+            Remplissez ce formulaire pour demander une démonstration
+            personnalisée de FlowPilot CRM.
+          </p>
+
+          <div class="tracking-note">
+            Les informations saisies sont transmises à HubSpot CRM.
+            Le suivi analytics mesure uniquement le démarrage et la réussite
+            du formulaire, sans envoyer de données personnelles dans la
+            dataLayer.
           </div>
         </div>
 
-        <div class="form-row">
-          <label for="company">Entreprise</label>
-          <input id="company" name="company" type="text" autocomplete="organization" required>
+        <div class="form-card">
+
+          <!-- Emplacement du formulaire HubSpot -->
+          <div id="flowpilot-hubspot-form"></div>
+
+          <!-- Script officiel d’intégration HubSpot -->
+          <script
+            charset="utf-8"
+            type="text/javascript"
+            src="https://js-eu1.hsforms.net/forms/embed/v2.js"
+          ></script>
+
+          <script>
+            /*
+             * -------------------------------------------------------
+             * FORMULAIRE HUBSPOT + PONT VERS GTM / GA4
+             * -------------------------------------------------------
+             *
+             * HubSpot :
+             * - affiche le formulaire ;
+             * - enregistre la soumission ;
+             * - crée ou met à jour le contact ;
+             * - crée ou met à jour l’entreprise ;
+             * - déclenche les automatisations HubSpot.
+             *
+             * dataLayer :
+             * - form_started au premier focus ;
+             * - form_success après confirmation de HubSpot ;
+             * - aucune donnée personnelle n’est transmise à GTM.
+             */
+
+            hbspt.forms.create({
+              portalId: "148925367",
+              formId: "9e157864-b8bf-458d-a362-7d5a9de82cb0",
+              region: "eu1",
+              locale: "fr",
+
+              target: "#flowpilot-hubspot-form",
+
+              /*
+               * Déclenché lorsque le formulaire est chargé.
+               * On écoute seulement la première interaction.
+               */
+              onFormReady: function ($form) {
+                $form.one(
+                  "focusin",
+                  "input, select, textarea",
+                  function () {
+                    window.dataLayer.push({
+                      event: "form_started",
+
+                      form_name: "flowpilot_demo",
+                      form_id: "9e157864-b8bf-458d-a362-7d5a9de82cb0",
+
+                      form_type: "demo_request",
+                      form_location: "demo_page"
+                    });
+
+                    console.log(
+                      "[FlowPilot] Événement dataLayer : form_started"
+                    );
+                  }
+                );
+              },
+
+              /*
+               * Déclenché uniquement lorsque HubSpot confirme
+               * que la soumission a bien été enregistrée.
+               */
+              onFormSubmitted: function () {
+                window.dataLayer.push({
+                  event: "form_success",
+
+                  form_name: "flowpilot_demo",
+                  form_id: "9e157864-b8bf-458d-a362-7d5a9de82cb0",
+
+                  form_type: "demo_request",
+                  form_location: "demo_page",
+                  conversion_type: "demo_request"
+                });
+
+                console.log(
+                  "[FlowPilot] Événement dataLayer : form_success"
+                );
+              }
+            });
+          </script>
+
         </div>
-
-        <div class="form-row">
-          <label for="company-size">Taille de l’entreprise</label>
-          <select id="company-size" name="company_size" required>
-            <option value="">Sélectionner</option>
-            <option value="1_10">1 à 10</option>
-            <option value="11_50">11 à 50</option>
-            <option value="51_250">51 à 250</option>
-            <option value="251_plus">251 et plus</option>
-          </select>
-        </div>
-
-        <div class="form-row">
-          <label for="role-level">Niveau de responsabilité</label>
-          <select id="role-level" name="role_level" required>
-            <option value="">Sélectionner</option>
-            <option value="individual_contributor">Contributeur individuel</option>
-            <option value="manager">Manager</option>
-            <option value="director">Direction</option>
-            <option value="executive">Comité de direction</option>
-          </select>
-        </div>
-
-        <input type="hidden" name="utm_source">
-        <input type="hidden" name="utm_medium">
-        <input type="hidden" name="utm_campaign">
-        <input type="hidden" name="utm_content">
-        <input type="hidden" name="utm_term">
-
-        <button class="button-primary" type="submit" id="submit-demo-form">
-          Envoyer ma demande
-        </button>
-
-        <div id="form-status" class="form-status" aria-live="polite"></div>
-      </form>
-    </div>
-  </div>
-</section>
+      </div>
+    </section>
 
   </main>
-  
-<footer class="site-footer">
-  <div class="container footer-row">
-    <span>© 2026 FlowPilot CRM — entreprise fictive de formation.</span>
-    <span>Laboratoire GTM, GA4, UTM, formulaires et data layer.</span>
-  </div>
-</footer>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+
+      <span>
+        © 2026 FlowPilot CRM — entreprise fictive de formation.
+      </span>
+
+      <span>
+        Laboratoire GTM, GA4, UTM, formulaires et data layer.
+      </span>
+
+    </div>
+  </footer>
 
 </body>
 </html>
